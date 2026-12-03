@@ -1,0 +1,16 @@
+target/
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.git/
+.gitignore
+*.log
+.env
+.env.*
+Dockerfile
+.dockerignore
+HELP.md
