@@ -52,10 +52,12 @@ pipeline {
                     agent {
                         docker {
                             image 'maven:3.9-eclipse-temurin-25'
-                            // .m2 cache on the host; docker.sock for Testcontainers.
+                            // .m2 cache in a named volume (works on Linux and Docker Desktop,
+                            // which blocks bind mounts of unshared host paths);
+                            // docker.sock for Testcontainers.
                             // Runs as root so the socket and /root/.m2 are writable;
                             // ownership of target/ is handed back in post.
-                            args '-u root:root -v $HOME/.m2:/root/.m2 -v /var/run/docker.sock:/var/run/docker.sock'
+                            args '-u root:root -v oms-maven-repo:/root/.m2 -v /var/run/docker.sock:/var/run/docker.sock'
                             reuseNode true
                         }
                     }
