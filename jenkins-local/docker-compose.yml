@@ -1,0 +1,18 @@
+# Local Jenkins: docker compose -f jenkins-local/docker-compose.yml up -d --build
+services:
+  jenkins:
+    build: .
+    container_name: oms-jenkins
+    user: root            # needs access to the host Docker socket
+    ports:
+      - "127.0.0.1:8090:8080"
+    environment:
+      # Build from the local working copy's committed state (use the GitHub URL to build from remote)
+      OMS_REPO_URL: file:///repo
+      OMS_BRANCH: "*/master"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ..:/repo:ro
+volumes:
+  jenkins_home:
