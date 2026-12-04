@@ -185,6 +185,7 @@ pipeline {
             when { expression { env.IS_MAIN == 'true' } }
             steps {
                 // Uses the image: ${REGISTRY}/...:${IMAGE_TAG} entries in docker-compose.yml
+                // will need to specify a deploy env
                 sh '''
                     docker compose pull backend frontend || true
                     docker compose up -d --no-build --remove-orphans
